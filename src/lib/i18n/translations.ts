@@ -72,6 +72,8 @@ const DICTIONARY = {
     'footer.aboutUs': 'Quiénes Somos',
     'footer.liveChat': 'Chat en Vivo',
     'footer.terms': 'Términos y Condiciones',
+    'footer.privacy': 'Política de Privacidad',
+    'footer.deleteAccount': 'Eliminar cuenta',
     'footer.rights': 'Todos los derechos reservados.',
 
     'home.offers.badge': '🔥 Ofertas Exclusivas',
@@ -352,6 +354,8 @@ const DICTIONARY = {
     'footer.aboutUs': 'About Us',
     'footer.liveChat': 'Live Chat',
     'footer.terms': 'Terms and Conditions',
+    'footer.privacy': 'Privacy Policy',
+    'footer.deleteAccount': 'Delete account',
     'footer.rights': 'All rights reserved.',
 
     'home.offers.badge': '🔥 Exclusive Offers',

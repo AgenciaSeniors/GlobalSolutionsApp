@@ -18,7 +18,9 @@ export const ROUTES = {
 
   // Legal
   TERMS: '/legal/terms',
+  PRIVACY: '/legal/privacy',
   CONTACT: '/legal/contact',
+  DELETE_ACCOUNT: '/legal/delete-account',
 
   // Dashboards
   USER_DASHBOARD: '/user/dashboard',

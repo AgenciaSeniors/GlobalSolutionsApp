@@ -13,6 +13,7 @@ import Input from '@/components/ui/Input';
 import Badge from '@/components/ui/Badge';
 import { createClient } from '@/lib/supabase/client';
 import { useAuthContext } from '@/components/providers/AuthProvider';
+import DeleteAccountSection from '@/components/features/account/DeleteAccountSection';
 import {
   User, Mail, Phone, Shield, Key, Save, CheckCircle,
   AlertCircle, Calendar, Sparkles,
@@ -237,6 +238,8 @@ export default function UserSettingsPage() {
               <p className="text-sm text-neutral-500">Tu contraseña se puede cambiar en cualquier momento. Recomendamos usar al menos 8 caracteres con letras, números y símbolos.</p>
             )}
           </Card>
+
+          <DeleteAccountSection />
         </div>
       </div>
     </div>
