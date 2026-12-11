@@ -33,7 +33,8 @@ export default function Footer() {
       title: t('footer.legal'),
       links: [
         { label: t('footer.terms'), href: ROUTES.TERMS },
-        { label: t('footer.contact'), href: ROUTES.CONTACT },
+        { label: t('footer.privacy'), href: ROUTES.PRIVACY },
+        { label: t('footer.deleteAccount'), href: ROUTES.DELETE_ACCOUNT },
       ],
     },
   ] as const;

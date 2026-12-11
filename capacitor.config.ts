@@ -3,10 +3,15 @@ import { CapacitorConfig } from '@capacitor/cli';
 const config: CapacitorConfig = {
   appId: 'com.globalsolutions.travel',
   appName: 'Global Solutions Travel',
-  webDir: 'out',
+  // Archivos locales empaquetados en la app (versionados en el repo). En modo
+  // remoto solo se usa mobile/offline.html, la pantalla de error de abajo.
+  webDir: 'mobile',
   server: {
     // Modo WebView remoto: la APK carga el sitio en produccion.
     url: 'https://globalsolutiontravel.com',
+    // Si el sitio no carga (sin internet o error del servidor) se muestra
+    // esta pagina local en lugar de la pagina de error del navegador.
+    errorPath: 'offline.html',
     cleartext: false,
     // Permite que supabase se abra DENTRO de la app
     allowNavigation: ['*.supabase.co'],

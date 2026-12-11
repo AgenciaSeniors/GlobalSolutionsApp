@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!--
+  Shown by Capacitor (server.errorPath in capacitor.config.ts) when the app
+  cannot load https://globalsolutiontravel.com: no connection, or the server
+  answered with an error. Served from the APK, so it must be self-contained:
+  no external CSS, fonts, images or scripts. No access to Capacitor plugins.
+-->
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sin conexión — Global Solutions Travel</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+      padding-top: max(24px, env(safe-area-inset-top));
+      padding-bottom: max(24px, env(safe-area-inset-bottom));
+      background: #0F172A; color: #fff;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      text-align: center;
+    }
+    main { max-width: 360px; }
+    .icon {
+      width: 72px; height: 72px; margin: 0 auto 24px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%; background: rgba(255, 255, 255, 0.08);
+    }
+    h1 { font-size: 22px; margin: 0 0 12px; }
+    p { font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, 0.7); margin: 0 0 28px; }
+    button {
+      width: 100%; height: 48px; border: 0; border-radius: 12px;
+      background: #FF4757; color: #fff; font-size: 16px; font-weight: 600;
+    }
+    button:active { opacity: 0.85; }
+    button:disabled { opacity: 0.6; }
+    small { display: block; margin-top: 20px; font-size: 13px; color: rgba(255, 255, 255, 0.45); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="icon" aria-hidden="true">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h.01" />
+        <path d="M8.5 16.43a5 5 0 0 1 7 0" />
+        <path d="M5 12.86a10 10 0 0 1 5.17-2.69" />
+        <path d="M19 12.86a10 10 0 0 0-2-1.55" />
+        <path d="M2 8.82a15 15 0 0 1 4.18-2.65" />
+        <path d="M22 8.82a15 15 0 0 0-11.29-3.76" />
+        <path d="m2 2 20 20" />
+      </svg>
+    </div>
+    <h1>No pudimos cargar la página</h1>
+    <p>Revisa tu conexión a internet e inténtalo de nuevo. Si tu conexión funciona, espera unos minutos: puede que estemos haciendo mantenimiento.</p>
+    <button id="retry" type="button">Reintentar</button>
+    <small>¿Sigue sin funcionar? Escríbenos a soporte@globalsolutiontravel.com</small>
+  </main>
+  <script>
+    (function () {
+      var HOME = 'https://globalsolutiontravel.com/';
+      var button = document.getElementById('retry');
+      function retry() {
+        button.disabled = true;
+        button.textContent = 'Cargando…';
+        window.location.replace(HOME);
+      }
+      button.addEventListener('click', retry);
+      // Come back on our own as soon as the phone reconnects.
+      window.addEventListener('online', retry);
+    })();
+  </script>
+</body>
+</html>

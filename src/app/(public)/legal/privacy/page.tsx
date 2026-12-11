@@ -167,7 +167,11 @@ export default function PrivacyPage() {
                 <li><strong>Acceso:</strong> solicitar una copia de los datos que conservamos sobre usted.</li>
                 <li><strong>Rectificación:</strong> corregir datos inexactos o incompletos.</li>
                 <li><strong>Supresión:</strong> solicitar la eliminación de sus datos cuando ya no sean
-                    necesarios para la finalidad que motivó su recopilación.</li>
+                    necesarios para la finalidad que motivó su recopilación. Puede eliminar su cuenta
+                    en cualquier momento desde <em>Mi panel → Configuración</em> o desde la página{' '}
+                    <a href="/legal/delete-account" className="text-brand-600 underline hover:text-brand-700">
+                      Eliminar tu cuenta
+                    </a>.</li>
                 <li><strong>Oposición y limitación:</strong> oponerse al tratamiento de sus datos
                     o solicitar que se limite su uso en determinadas circunstancias.</li>
                 <li><strong>Portabilidad:</strong> recibir sus datos en un formato estructurado y

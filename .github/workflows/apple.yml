@@ -33,8 +33,6 @@ jobs:
       - name: 5. Generar todo el entorno iOS Automáticamente
         run: |
           rm -rf ios
-          mkdir -p out
-          echo "<html><body>App</body></html>" > out/index.html
           npm install @capacitor/ios --legacy-peer-deps
           npx cap add ios
           npx @capacitor/assets generate --ios

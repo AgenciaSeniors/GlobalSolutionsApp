@@ -15,6 +15,7 @@ import Input from '@/components/ui/Input';
 import Badge from '@/components/ui/Badge';
 import { createClient } from '@/lib/supabase/client';
 import { useAuthContext } from '@/components/providers/AuthProvider';
+import DeleteAccountSection from '@/components/features/account/DeleteAccountSection';
 import {
   User, Mail, Shield, Key, Save, CheckCircle,
   AlertCircle, Hash, Calendar,
@@ -286,6 +287,8 @@ export default function AgentSettingsPage() {
               <li>• Tu código de gestor es asignado por el administrador y no puede ser modificado.</li>
             </ul>
           </Card>
+
+          <DeleteAccountSection />
         </div>
       </div>
     </div>
