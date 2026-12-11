@@ -46,11 +46,25 @@ jobs:
       - name: 6. Generar todo el entorno Android automáticamente
         run: |
           rm -rf android
-          mkdir -p out
-          echo "<html><body>App</body></html>" > out/index.html
           npx cap add android
           npx @capacitor/assets generate --android
           npx cap sync android
+
+      # Google Play rechaza un AAB cuyo versionCode ya se subió. La carpeta
+      # android/ se regenera en cada build (queda en versionCode 1), así que se
+      # usa el número de ejecución de este workflow, que siempre sube.
+      # Si se renombra este archivo, el contador vuelve a 1: en ese caso suma
+      # un desfase mayor que el último versionCode publicado.
+      - name: 6.5. Fijar versión de la app (versionCode y versionName)
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+        run: |
+          VERSION_NAME=$(node -p "require('./package.json').version")
+          GRADLE=android/app/build.gradle
+          sed -i -E "s/^([[:space:]]*)versionCode [0-9]+/\1versionCode ${VERSION_CODE}/; s/^([[:space:]]*)versionName \"[^\"]*\"/\1versionName \"${VERSION_NAME}\"/" "$GRADLE"
+          grep -Eq "^[[:space:]]*versionCode ${VERSION_CODE}$" "$GRADLE" || { echo "::error::No se pudo fijar versionCode en $GRADLE"; exit 1; }
+          grep -Eq "^[[:space:]]*versionName \"${VERSION_NAME}\"$" "$GRADLE" || { echo "::error::No se pudo fijar versionName en $GRADLE"; exit 1; }
+          echo "::notice::Versión Android ${VERSION_NAME} (versionCode ${VERSION_CODE})"
 
       - name: 7. Compilar APK de debug
         run: |
